@@ -9,7 +9,7 @@ pub use constants::*;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("H9Waq2Ugpz8DgB42hvzpxrsUqxJG3CSsExLLQZcYpYUL");
+declare_id!("DxVPwvQff5mhTUxhiV72ZwCs9YMd14hZLbU3a3G9bh5N");
 
 #[program]
 pub mod stablecoin {
