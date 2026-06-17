@@ -15,7 +15,7 @@ declare_id!("DxVPwvQff5mhTUxhiV72ZwCs9YMd14hZLbU3a3G9bh5N");
 pub mod stablecoin {
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        initialize::handler(ctx)
+    pub fn initialize(ctx: Context<Initialize>, minter: Pubkey) -> Result<()> {
+        initialize::handler(ctx, minter)
     }
 }

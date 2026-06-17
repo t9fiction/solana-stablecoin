@@ -9,7 +9,12 @@ use anchor_spl::token_interface::Mint;
 pub struct Initialize<'info> {
     #[account(mut)]
     pub admin: Signer<'info>,
-    #[account(init, payer = admin, space = 8 + Config::INIT_SPACE, seeds = [b"config"], bump)]
+    #[account(
+        init,
+        payer = admin,
+        space = 8 + Config::INIT_SPACE,
+        seeds = [b"config"], bump
+    )]
     pub config: Account<'info, Config>,
 
     #[account(
@@ -26,9 +31,10 @@ pub struct Initialize<'info> {
     pub system_program: Program<'info, System>,
 }
 
-pub fn handler(ctx: Context<Initialize>) -> Result<()> {
+pub fn handler(ctx: Context<Initialize>, minter: Pubkey) -> Result<()> {
     let config = &mut ctx.accounts.config;
     config.admin = ctx.accounts.admin.key();
+    config.minter = minter;
     config.mint = ctx.accounts.mint.key();
     config.paused = false;
     config.bump = ctx.bumps.config;
