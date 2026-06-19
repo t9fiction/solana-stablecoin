@@ -20,6 +20,10 @@ pub struct MintTokens<'info> {
 }
 
 pub fn mint_tokens(ctx: Context<MintTokens>, amount: u64) -> Result<()> {
+
+    // Check if the contract is paused
+    require!(!ctx.accounts.config.paused, crate::error::ErrorCode::MintPaused);
+
     let config = &ctx.accounts.config;
     let signer_seeds: &[&[&[u8]]] = &[&[b"config", &[config.bump]]];
 
