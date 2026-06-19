@@ -30,4 +30,8 @@ pub mod stablecoin {
     pub fn unpause_minting(ctx: Context<AdminAction>) -> Result<()> {
         instructions::pause::unpause_minting(ctx)
     }
+
+    pub fn burn_tokens(ctx: Context<BurnTokens>, amount: u64) -> Result<()> {
+    instructions::burn::burn_tokens(ctx, amount)
+}
 }
