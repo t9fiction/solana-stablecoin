@@ -22,4 +22,8 @@ pub mod stablecoin {
     pub fn mint_tokens(ctx: Context<MintTokens>, amount: u64) -> Result<()> {
         instructions::mint_tokens(ctx, amount)
     }
+
+    pub fn toggle_pause(ctx: Context<TogglePause>, paused: bool) -> Result<()> {
+        instructions::toggle_pause(ctx, paused)
+    }
 }

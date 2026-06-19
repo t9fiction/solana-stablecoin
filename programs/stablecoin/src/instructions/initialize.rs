@@ -34,7 +34,7 @@ pub struct Initialize<'info> {
 
 pub fn handler(ctx: Context<Initialize>, minter: Pubkey) -> Result<()> {
     let config = &mut ctx.accounts.config;
-    config.admin = ctx.accounts.admin.key();
+    config.admin = ctx.accounts.admin.key(); // Save the signer as admin
     config.minter = minter;
     config.mint = ctx.accounts.mint.key();
     config.paused = false;
