@@ -4,10 +4,10 @@ pub mod instructions;
 pub mod state;
 
 use anchor_lang::prelude::*;
-
-pub use constants::*;
-pub use instructions::*;
-pub use state::*;
+use crate::instructions::*;
+// pub use constants::*;
+// pub use instructions::*;
+// pub use state::*;
 
 declare_id!("DxVPwvQff5mhTUxhiV72ZwCs9YMd14hZLbU3a3G9bh5N");
 
@@ -23,7 +23,15 @@ pub mod stablecoin {
         instructions::mint_tokens(ctx, amount)
     }
 
-    pub fn toggle_pause(ctx: Context<TogglePause>, paused: bool) -> Result<()> {
-        instructions::toggle_pause(ctx, paused)
+    pub fn pause_minting(ctx: Context<AdminAction>) -> Result<()> {
+        instructions::pause::pause_minting(ctx)
     }
+
+    pub fn unpause_minting(ctx: Context<AdminAction>) -> Result<()> {
+        instructions::pause::unpause_minting(ctx)
+    }
+
+    pub fn burn_tokens(ctx: Context<BurnTokens>, amount: u64) -> Result<()> {
+    instructions::burn::burn_tokens(ctx, amount)
+}
 }
