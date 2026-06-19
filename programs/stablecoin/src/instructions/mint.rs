@@ -5,7 +5,8 @@ use crate::state::Config;
 #[derive(Accounts)]
 pub struct MintTokens<'info> {
     #[account(seeds = [b"config"], bump = config.bump)]
-    pub config: Account<'info, Config>,
+    // pub config: Account<'info, Config>,
+    pub config: Box<Account<'info, Config>>,
     
     #[account(mut, address = config.mint)] //Token to be created
     pub mint: InterfaceAccount<'info, Mint>,

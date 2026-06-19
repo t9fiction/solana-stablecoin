@@ -19,7 +19,6 @@ anchor-debug = []
 custom-heap = []
 custom-panic = []
 
-
 [dependencies]
 anchor-lang = "1.0.2"
 # Ensure the idl-build feature is enabled here as well
