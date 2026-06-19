@@ -13,7 +13,8 @@ pub struct Initialize<'info> {
         init,
         payer = admin,
         space = 8 + Config::INIT_SPACE,
-        seeds = [b"config"], bump
+        seeds = [b"config"],
+        bump
     )]
     pub config: Account<'info, Config>,
 

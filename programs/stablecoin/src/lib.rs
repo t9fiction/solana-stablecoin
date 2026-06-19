@@ -18,4 +18,8 @@ pub mod stablecoin {
     pub fn initialize(ctx: Context<Initialize>, minter: Pubkey) -> Result<()> {
         initialize::handler(ctx, minter)
     }
+
+    pub fn mint_tokens(ctx: Context<MintTokens>, amount: u64) -> Result<()> {
+        instructions::mint_tokens(ctx, amount)
+    }
 }
